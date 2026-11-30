@@ -6,6 +6,7 @@ import ScaleSlider from './annnimate/scale-slider/scale-slider';
 import DiagonalGallery from './annnimate/diagonal-gallery/diagonal-gallery';
 import ProcessRail from './annnimate/process-rail/process-rail';
 import TextReveal from './annnimate/text-reveal/text-reveal';
+import StackingCards from './annnimate/stacking-cards/stacking-cards';
 
 const NAV_LINKS = [
   { label: 'Work', href: '#projects' },
@@ -136,6 +137,35 @@ const PROCESS_STEPS = [
     text: 'Optimize performance, accessibility, and SEO so the site ships fast and scales.',
     image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&format=auto',
     alt: 'Launch and optimization phase placeholder',
+  },
+];
+
+// Placeholder craft highlights — replace labels, images, and alt text with your own visuals.
+const CRAFT_CARDS = [
+  {
+    label: 'Brand Systems',
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_ocean-wave_02.jpg?width=1920&format=auto',
+    alt: 'Brand systems showcase placeholder',
+  },
+  {
+    label: 'Interactive Motion',
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=1920&format=auto',
+    alt: 'Interactive motion showcase placeholder',
+  },
+  {
+    label: 'Responsive Craft',
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/product_tennis-racket_03.jpg?width=1920&format=auto',
+    alt: 'Responsive web craft showcase placeholder',
+  },
+  {
+    label: 'Design Engineering',
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=1920&format=auto',
+    alt: 'Design engineering showcase placeholder',
+  },
+  {
+    label: 'Speed & Clarity',
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/texture_grass_01.jpg?width=1920&format=auto',
+    alt: 'Web performance showcase placeholder',
   },
 ];
 
@@ -273,9 +303,19 @@ export default function HomePage() {
           <strong>ambitious ideas</strong> into{' '}
           <strong>fast, memorable digital experiences</strong>.
         </TextReveal>
+
+        {/* 5. Stacking Cards Highlights */}
+        <StackingCards
+          id="highlights"
+          ariaLabel="Craft highlights"
+          cards={CRAFT_CARDS}
+          stepHeight={50}
+          scrub={0.5}
+          radius={16}
+        />
       </main>
 
-      {/* 5. Footer */}
+      {/* 6. Footer */}
       <footer ref={footerRef} id="contact" className="site_footer">
         <div className="site_footer_grid">
           <div className="site_footer_brand">
@@ -325,6 +365,11 @@ export default function HomePage() {
                 <li>
                   <a className="site_footer_link type-body" href="#manifesto">
                     Approach
+                  </a>
+                </li>
+                <li>
+                  <a className="site_footer_link type-body" href="#highlights">
+                    Highlights
                   </a>
                 </li>
               </ul>
