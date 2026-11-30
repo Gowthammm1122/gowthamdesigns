@@ -1,0 +1,159 @@
+/* Text Reveal — Annnimate Starter Pack (supports full-bleed section & inline site-wide usage) */
+[data-anm-scroll-text-reveal] {
+  /* Hide initially to prevent FOUC - GSAP will set visibility when ready */
+  visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  display: block;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  contain: layout style paint;
+}
+
+/* Split text word/char containers */
+[data-anm-scroll-text-reveal] .split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+[data-anm-scroll-text-reveal] .split-word,
+[data-anm-scroll-text-reveal] .split-char {
+  display: inline-block;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Preserve whitespace between words */
+[data-anm-scroll-text-reveal] .split-word {
+  margin-right: 0.25em;
+}
+
+[data-anm-scroll-text-reveal] .split-word:last-child {
+  margin-right: 0;
+}
+
+/* Inline variant inherits typography & layout from parent */
+.text_reveal_inline {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+/* Reduced motion preference: keep content visible in final state */
+@media (prefers-reduced-motion: reduce) {
+  [data-anm-scroll-text-reveal] {
+    visibility: visible !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  [data-anm-scroll-text-reveal] .split-word,
+  [data-anm-scroll-text-reveal] .split-char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+[data-anm-markers='true'] {
+  outline: 1px dashed rgba(164, 251, 129, 0.5);
+  outline-offset: 4px;
+}
+
+/* Full-bleed manifesto section styling */
+.text_reveal_wrap {
+  --tr-bg: var(--site-bg, #f2f2ef);
+  --tr-tile: var(--site-tile, #fafaf8);
+  --tr-tile-2: var(--site-tile-2, #e8e8e4);
+  --tr-fg: var(--site-ink, #141314);
+  --tr-grey: var(--site-muted, #9a9a96);
+  --tr-line: var(--site-line, rgba(20, 19, 20, 0.12));
+  --tr-focus: var(--site-focus, rgba(16, 16, 16, 0.35));
+  --tr-accent: var(--site-accent, #33452d);
+  --tr-on-accent: var(--site-on-accent, #dee1da);
+  --tr-margin: var(--site-margin, clamp(20px, 2.8vw, 48px));
+  --tr-gutter: var(--site-gutter, clamp(12px, 1.4vw, 24px));
+  --tr-display: clamp(36px, 3.4vw, 64px);
+  --tr-label: var(--site-label, clamp(18px, 1.4vw, 28px));
+  --tr-sans: var(--font-sans, 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif);
+  --tr-serif: var(--font-serif, 'Geist Serif', Georgia, serif);
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--tr-gutter);
+  align-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--tr-margin);
+  background: var(--tr-bg);
+  color: var(--tr-fg);
+  font-family: var(--tr-sans);
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text_reveal_eyebrow {
+  grid-column: 1 / -1;
+  margin: 0 0 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-grey, #6e6e6a);
+}
+
+.text_reveal_text {
+  grid-column: 1 / span 9;
+  margin: 0;
+  padding-bottom: 0.16em;
+  font-family: var(--tr-serif);
+  font-size: var(--tr-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--tr-grey);
+  text-align: left;
+}
+
+.text_reveal_text strong {
+  color: var(--tr-fg);
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  [data-anm-scroll-text-reveal] {
+    will-change: transform;
+  }
+
+  [data-anm-scroll-text-reveal] .split-word,
+  [data-anm-scroll-text-reveal] .split-char {
+    will-change: transform;
+  }
+
+  .text_reveal_text {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  [data-anm-scroll-text-reveal] {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  [data-anm-scroll-text-reveal] .split-word,
+  [data-anm-scroll-text-reveal] .split-char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

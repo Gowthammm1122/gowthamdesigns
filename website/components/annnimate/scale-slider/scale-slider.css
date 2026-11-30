@@ -1,0 +1,142 @@
+/* Scale Slider — Annnimate Starter Pack (Hero edition with editorial overlay & pause control) */
+.scs_wrap {
+  --scs-bg: var(--site-bg, #f2f2ef);
+  --scs-tile: var(--site-tile, #fafaf8);
+  --scs-fg: var(--site-ink, #141314);
+  --scs-grey: var(--site-grey, #6e6e6a);
+  --scs-line: var(--site-line, rgba(20, 19, 20, 0.12));
+  --scs-focus: var(--site-focus, rgba(16, 16, 16, 0.35));
+  --scs-accent: var(--site-accent, #33452d);
+  --scs-on-accent: var(--site-on-accent, #dee1da);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  background-color: var(--scs-bg);
+  overflow: hidden;
+  touch-action: pan-y;
+  outline: none;
+  cursor: grab;
+}
+
+.scs_wrap:active {
+  cursor: grabbing;
+}
+
+.scs_wrap:focus-visible {
+  outline: 2px solid var(--scs-focus);
+  outline-offset: -2px;
+}
+
+.scs_hero_overlay {
+  position: relative;
+  z-index: 15;
+  padding: clamp(96px, 13vh, 148px) var(--site-margin, clamp(20px, 2.8vw, 48px)) 0;
+  pointer-events: none;
+}
+
+.scs_hero_overlay a,
+.scs_hero_overlay button {
+  pointer-events: auto;
+}
+
+.scs_scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scs_card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: none;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  transform-origin: 0 100%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.scs_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transform: scale(1);
+  transform-origin: center;
+  will-change: transform;
+  backface-visibility: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Bottom control pill: prev, pause/play, next */
+.scs_pill {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--scs-fg);
+  transform: translateX(-50%);
+  box-shadow: 0 12px 36px rgba(20, 19, 20, 0.18);
+}
+
+.scs_arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--scs-bg);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.scs_arrow:hover {
+  background: var(--scs-accent);
+  color: var(--scs-on-accent);
+}
+
+.scs_arrow:focus-visible {
+  outline: 2px solid var(--scs-bg);
+  outline-offset: 2px;
+}
+
+.scs_arrow_icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scs_arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .scs_wrap {
+    height: 100svh;
+    min-height: 540px;
+  }
+
+  .scs_hero_overlay {
+    padding-top: 88px;
+  }
+
+  .scs_pill {
+    bottom: 24px;
+  }
+}
