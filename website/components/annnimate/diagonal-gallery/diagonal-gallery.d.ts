@@ -3,6 +3,8 @@ export interface DiagonalGalleryPhoto {
   text: string;
   image: string;
   alt: string;
+  href?: string;
+  linkLabel?: string;
 }
 
 export interface DiagonalGalleryProps {

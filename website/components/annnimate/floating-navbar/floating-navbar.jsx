@@ -19,9 +19,9 @@ if (typeof window !== 'undefined') {
 
 const HYSTERESIS = 24;
 const SCRUB_SMOOTH = 0.5;
-const CONTENT_LAG = 0.04;
-const LIFT_SCALE = 0.82;
-const FOLD_SCALE = 0.74;
+const CONTENT_LAG = 0;
+const LIFT_SCALE = 0.88;
+const FOLD_SCALE = 0.72;
 const PILL_PAD = 6;
 const MARK_INSET = 22;
 const GLASS_FILL = 0.56;
@@ -33,12 +33,8 @@ const RESIZE_DEBOUNCE = 150;
 const MEASURE_CLASS = 'is-measuring';
 const DOCKED_CLASS = 'is-docked';
 const HIDDEN_CLASS = 'is-hidden';
-
-const DEFAULT_LINKS = [
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Process', href: '#process' },
-  { label: 'Manifesto', href: '#manifesto' },
-];
+const LIGHT_INK = '#141314';
+const DARK_INK = '#f2f2ef';
 
 const FloatingNavbar = forwardRef(function FloatingNavbar(
   {
@@ -48,10 +44,10 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
     ease = 'annnimate',
     mode = 'toggle',
     offset = 12,
-    mark = 'M',
-    wordmark = 'Merid',
-    links = DEFAULT_LINKS,
-    ctaLabel = 'Contact',
+    mark = '',
+    wordmark = '',
+    links = [],
+    ctaLabel = '',
     ctaHref = '#contact',
     heroTheme = 'light',
     hideStartRef = null,
@@ -124,6 +120,15 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
 
       function measure() {
         gsap.set(items.concat([nav]), { x: 0, y: 0 });
+        gsap.set(nav, { clearProps: 'color' });
+        if (tailInner) gsap.set(tailInner, { xPercent: 0, opacity: 1 });
+        gsap.set(
+          bg,
+          Object.assign(
+            { '--fnb-ct': '0px', '--fnb-cx': '0px', '--fnb-cb': '32px', '--fnb-cr': '0px' },
+            glassVars(0)
+          )
+        );
         const width = header.getBoundingClientRect().width;
         const barH = header.offsetHeight;
         const bgH = bg.offsetHeight;
@@ -232,6 +237,17 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
             to: { y: geo.dy },
           }
         );
+        if (heroTheme === 'light') {
+          specs.push({
+            target: nav,
+            at: 0,
+            dur: duration * 0.65,
+            label: 'Nav ink switches for dark pill',
+            back: 'Nav ink returns for light hero',
+            from: { color: LIGHT_INK },
+            to: { color: DARK_INK },
+          });
+        }
         return specs;
       }
 
@@ -275,6 +291,9 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
       function swapReduced(p) {
         tl.pause().progress(p);
         if (rmFade) rmFade.kill();
+        if (heroTheme === 'light') {
+          gsap.set(nav, { color: p >= 0.5 ? DARK_INK : LIGHT_INK });
+        }
         rmFade = gsap.fromTo(
           bg,
           glassVars(1 - p),
@@ -438,7 +457,7 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
     },
     {
       scope: headerRef,
-      dependencies: [threshold, duration, ease, mode, offset, mark, wordmark, links.length],
+      dependencies: [threshold, duration, ease, mode, offset, mark, wordmark, heroTheme, links.length],
       revertOnUpdate: true,
     }
   );

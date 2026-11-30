@@ -49,20 +49,10 @@
 
 .prl_eyebrow {
   margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--prl-grey);
 }
 
 .prl_heading {
   margin: 0;
-  font-family: var(--prl-serif);
-  font-size: clamp(32px, 3.4vw, 60px);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
 }
 
 .prl_heading_dim {
@@ -71,9 +61,7 @@
 
 .prl_header_note {
   margin: 0;
-  max-width: 30ch;
-  font-size: 15px;
-  line-height: 1.4;
+  max-width: 34ch;
   color: var(--prl-grey);
 }
 
@@ -167,7 +155,7 @@
 .prl_step_num {
   display: block;
   height: 1em;
-  font-size: 13px;
+  font-size: var(--text-caption, 13px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -208,18 +196,11 @@
 .prl_step_title {
   display: block;
   margin-top: 12px;
-  font-size: var(--prl-label);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
 }
 
 .prl_step_text {
   display: block;
   margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
   color: var(--prl-grey);
 }
 

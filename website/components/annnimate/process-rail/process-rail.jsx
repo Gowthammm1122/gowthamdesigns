@@ -18,37 +18,6 @@ if (typeof window !== 'undefined') {
   }
 }
 
-const DEFAULT_STEPS = [
-  {
-    num: '01',
-    title: 'Scout',
-    text: 'We walk every route before anyone rides it.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=960&format=auto',
-    alt: 'Walker in a blue jacket above misty hills',
-  },
-  {
-    num: '02',
-    title: 'Map',
-    text: 'Climbs, water and shelter marked to the metre.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-river_01.jpg?width=960&format=auto',
-    alt: 'Aerial view of a turquoise river through a rust canyon',
-  },
-  {
-    num: '03',
-    title: 'Camp',
-    text: 'A tent pitched at the col before the group arrives.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=960&format=auto',
-    alt: 'Open tent door onto snowy peaks',
-  },
-  {
-    num: '04',
-    title: 'Ride',
-    text: 'Six riders, one guide, and the bikes already set up.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&format=auto',
-    alt: 'A bird over a deep green canyon',
-  },
-];
-
 const EASE = 'annnimate';
 const TRACK_VH = 200;
 const ARRIVE = 0.02;
@@ -85,11 +54,11 @@ function columnsFor(num, fallback) {
 export default function ProcessRail({
   id = 'process',
   className = '',
-  eyebrow = 'How every loop begins',
-  headingTop = 'Four stages',
-  headingBottom = 'before the start line.',
-  headerNote = 'Select any milestone or keep scrolling to trace the line from recon to roll-out.',
-  steps = DEFAULT_STEPS,
+  eyebrow = '',
+  headingTop = '',
+  headingBottom = '',
+  headerNote = '',
+  steps = [],
   scrub = 0.6,
   beadSize = 10,
   sticky = true,
@@ -521,7 +490,7 @@ export default function ProcessRail({
                 <TextReveal
                   variant="inline"
                   as="p"
-                  className="prl_eyebrow"
+                  className="prl_eyebrow type-eyebrow"
                   type="words"
                   start="top 88%"
                   stagger={0.04}
@@ -532,7 +501,7 @@ export default function ProcessRail({
               <TextReveal
                 variant="inline"
                 as="h2"
-                className="prl_heading"
+                className="prl_heading type-h2"
                 type="words"
                 start="top 86%"
                 stagger={0.06}
@@ -545,7 +514,7 @@ export default function ProcessRail({
               <TextReveal
                 variant="inline"
                 as="p"
-                className="prl_header_note"
+                className="prl_header_note type-body"
                 type="lines"
                 start="top 88%"
                 stagger={0.08}
@@ -638,8 +607,8 @@ export default function ProcessRail({
                       )
                     )}
                   </span>
-                  <span className="prl_step_title">{step.title}</span>
-                  <span className="prl_step_text">{step.text}</span>
+                  <span className="prl_step_title type-h3">{step.title}</span>
+                  <span className="prl_step_text type-body">{step.text}</span>
                   {step.image ? (
                     <span
                       ref={(el) => {

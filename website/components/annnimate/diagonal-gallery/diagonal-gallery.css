@@ -41,11 +41,6 @@
   left: calc(50% - var(--dia-w, 450px) / 2);
   bottom: calc(100% - var(--dia-top, 240px) + var(--dia-gutter, 20px) * 1.6);
   margin: 0;
-  font-family: var(--dia-serif);
-  font-size: var(--dia-display);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
 }
 
 .dia_headline_line {
@@ -92,17 +87,33 @@
   margin-bottom: -0.16em;
 }
 
-.dia_title {
-  font-size: clamp(18px, 1.4vw, 28px);
-  font-weight: 500;
-  line-height: 1.15;
-}
-
 .dia_text {
   margin-top: 12px;
-  font-size: 15px;
-  line-height: 1.45;
   color: var(--dia-grey);
+}
+
+.dia_link_wrap {
+  margin: 14px 0 0;
+  overflow: clip;
+}
+
+.dia_link {
+  font-weight: 500;
+  color: var(--dia-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--site-line, rgba(20, 19, 20, 0.2));
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.dia_link:hover {
+  opacity: 0.65;
+}
+
+.dia_link:focus-visible {
+  outline: 1.5px solid var(--site-focus, rgba(16, 16, 16, 0.35));
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .dia_text b {
@@ -153,7 +164,6 @@
 }
 
 .dia_total {
-  font-size: 14px;
   color: var(--dia-grey);
 }
 

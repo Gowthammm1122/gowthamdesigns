@@ -8,9 +8,135 @@ import ProcessRail from './annnimate/process-rail/process-rail';
 import TextReveal from './annnimate/text-reveal/text-reveal';
 
 const NAV_LINKS = [
-  { label: 'Route', href: '#gallery' },
+  { label: 'Work', href: '#projects' },
   { label: 'Process', href: '#process' },
-  { label: 'Manifesto', href: '#manifesto' },
+  { label: 'Approach', href: '#manifesto' },
+];
+
+// Placeholder showcase slides — replace URLs and alt text with your own project screenshots.
+const HERO_SLIDES = [
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_cyclist-profile_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 01',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_racer_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 02',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_snowboarder_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 03',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_snow-figure_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 04',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 05',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_runner_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 06',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 07',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 08',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_shoe-blur_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 09',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_color-blur_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 10',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 11',
+  },
+  {
+    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&format=auto',
+    alt: 'Web design showcase placeholder 12',
+  },
+];
+
+const PROJECTS = [
+  {
+    title: 'Dr. P. Annamalai IAS Academy',
+    text: 'Admissions portal, course architecture, and <b>app launch experience</b>.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=900&format=auto',
+    alt: 'Dr. P. Annamalai IAS Academy web platform preview',
+    href: '/projects/annamalai-ias-academy',
+    linkLabel: 'View case study',
+  },
+  {
+    title: 'Multivista Global',
+    text: 'Unified digital architecture across distribution, <b>smart and print manufacturing</b>.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=900&format=auto',
+    alt: 'Multivista Global corporate web platform preview',
+    href: '/projects/multivista-global',
+    linkLabel: 'View case study',
+  },
+  {
+    title: 'CarbonMax',
+    text: 'Responsive product showcase with an <b>interactive configurator flow</b>.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=900&format=auto',
+    alt: 'CarbonMax industrial web design preview',
+    href: '/projects/carbonmax',
+    linkLabel: 'View project',
+  },
+  {
+    title: 'NowPurchase',
+    text: 'High-conversion industrial landing experience built for <b>clarity and speed</b>.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=900&format=auto',
+    alt: 'NowPurchase web architecture preview',
+    href: '/projects/nowpurchase',
+    linkLabel: 'View project',
+  },
+  {
+    title: 'Yaazh Homes',
+    text: 'Editorial property showcase crafted around <b>spatial storytelling</b>.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=900&format=auto',
+    alt: 'Yaazh Homes real estate website preview',
+    href: '/projects/yaazh-homes',
+    linkLabel: 'View project',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discover',
+    text: 'Audit goals, audience, and content structure before sketching a single screen.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=960&format=auto',
+    alt: 'Discovery and strategy phase placeholder',
+  },
+  {
+    num: '02',
+    title: 'Design',
+    text: 'Craft typography, layout rhythm, and interactive prototypes built around your brand.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-river_01.jpg?width=960&format=auto',
+    alt: 'UI and visual design phase placeholder',
+  },
+  {
+    num: '03',
+    title: 'Develop',
+    text: 'Engineer responsive Next.js interfaces with fluid GSAP motion and clean semantics.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=960&format=auto',
+    alt: 'Front-end development and motion phase placeholder',
+  },
+  {
+    num: '04',
+    title: 'Launch',
+    text: 'Optimize performance, accessibility, and SEO so the site ships fast and scales.',
+    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&format=auto',
+    alt: 'Launch and optimization phase placeholder',
+  },
 ];
 
 export default function HomePage() {
@@ -28,8 +154,8 @@ export default function HomePage() {
         ease="annnimate"
         mode="toggle"
         offset={12}
-        mark="M"
-        wordmark="Merid"
+        mark="G"
+        wordmark="Gowtham"
         links={NAV_LINKS}
         ctaLabel="Contact"
         ctaHref="#contact"
@@ -38,8 +164,8 @@ export default function HomePage() {
       />
 
       <main id="main-content" className="site_main">
-{/* 1. Hero Section: Scale Slider + Mount TextReveal */}
-        <ScaleSlider id="top" minScale={0.3} autoplay={0.0016} focusY={0.22}>
+        {/* 1. Hero Section */}
+        <ScaleSlider id="top" images={HERO_SLIDES} minScale={0.3} autoplay={0.0016} focusY={0.22}>
           <div className="max-w-[min(640px,92vw)] md:max-w-[min(720px,62vw)]">
             <TextReveal
               variant="inline"
@@ -48,12 +174,12 @@ export default function HomePage() {
               type="words"
               stagger={0.04}
               duration={0.65}
-              className="mb-3 text-[13px] font-medium tracking-[0.06em] text-[var(--site-grey)]"
+              className="type-eyebrow mb-3"
             >
               Independent web designer &amp; Developer
             </TextReveal>
 
-            <h1 className="font-serif text-[clamp(34px,4.1vw,66px)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--site-ink)]">
+            <h1 className="type-h1 text-[var(--site-ink)]">
               <TextReveal
                 variant="inline"
                 as="span"
@@ -88,7 +214,7 @@ export default function HomePage() {
               stagger={0.09}
               delay={0.28}
               duration={0.8}
-              className="mt-4 max-w-[38ch] text-[15px] leading-[1.45] text-[var(--site-grey)]"
+              className="type-body mt-4 max-w-[38ch] text-[var(--site-grey)]"
             >
               I bring design thinking and technical craft together to bring your
               ideas online.
@@ -97,53 +223,55 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--site-ink)] px-5 text-[14px] font-medium text-[var(--site-fg)] transition-colors hover:bg-[var(--site-accent)] hover:text-[var(--site-on-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--site-ink)] px-5 text-sm font-medium text-[var(--site-fg)] transition-colors hover:bg-[var(--site-accent)] hover:text-[var(--site-on-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
               >
                 Start a project
               </a>
-              <span className="text-[13px] text-[var(--site-grey)]">
+              <span className="type-caption">
                 Direct collaboration, from idea to launch
               </span>
             </div>
           </div>
         </ScaleSlider>
 
-        {/* 2. Diagonal Gallery */}
+        {/* 2. Projects Gallery */}
         <DiagonalGallery
-          id="gallery"
+          id="projects"
           step={110}
           duration={0.9}
           thumb={22}
-          headlineTop="Five days"
-          headlineBottom="on the high road"
+          headlineTop="A collection"
+          headlineBottom="of thoughtful work."
+          photos={PROJECTS}
         />
 
         {/* 3. Process Rail */}
         <ProcessRail
           id="process"
-          eyebrow="How every loop begins"
+          eyebrow="How every build happens"
           headingTop="Four stages"
-          headingBottom="before the start line."
-          headerNote="Select any milestone or keep scrolling to trace the line from recon to roll-out."
+          headingBottom="from idea to launch."
+          headerNote="Select any stage or keep scrolling to see how strategy, design, and engineering connect."
+          steps={PROCESS_STEPS}
           scrub={0.6}
           beadSize={10}
           sticky
           stagger={0.08}
         />
 
-        {/* 4. Full-Bleed Editorial Manifesto: TextReveal */}
+        {/* 4. Full-Bleed Editorial Manifesto */}
         <TextReveal
           id="manifesto"
-          eyebrow="The Merid Standard"
+          eyebrow="Design & Engineering"
           type="words"
           start="top 78%"
           stagger={0.08}
           duration={0.85}
         >
-          Every object we make is weighed by hand, ridden for a year and only then
-          given a name. We build for people who ride{' '}
-          <strong>past the last road</strong> and come back{' '}
-          <strong>before the light goes</strong>.
+          Every website starts with clear structure, intentional motion and
+          dependable code. I partner with founders and teams to turn{' '}
+          <strong>ambitious ideas</strong> into{' '}
+          <strong>fast, memorable digital experiences</strong>.
         </TextReveal>
       </main>
 
@@ -157,9 +285,9 @@ export default function HomePage() {
               type="words"
               start="top 88%"
               stagger={0.06}
-              className="site_footer_heading"
+              className="site_footer_heading type-h2"
             >
-              Meet us at the trailhead.
+              Let&rsquo;s build something worth visiting.
             </TextReveal>
 
             <TextReveal
@@ -168,75 +296,75 @@ export default function HomePage() {
               type="lines"
               start="top 90%"
               stagger={0.08}
-              className="site_footer_sub"
+              className="site_footer_sub type-body"
             >
-              Seasonal departures from Girona, the Dolomites, and the Pyrenees.
-              Six riders per group, luggage ahead, coffee at first light.
+              Available for select freelance websites, brand experiences, and
+              front-end engineering partnerships. Remote-friendly, worldwide.
             </TextReveal>
           </div>
 
           <div className="site_footer_cols">
             <div>
-              <h3 className="site_footer_col_title">Sections</h3>
+              <h3 className="site_footer_col_title type-eyebrow">Sections</h3>
               <ul className="site_footer_list">
                 <li>
-                  <a className="site_footer_link" href="#top">
+                  <a className="site_footer_link type-body" href="#top">
                     Overview
                   </a>
                 </li>
                 <li>
-                  <a className="site_footer_link" href="#gallery">
-                    Five-day route
+                  <a className="site_footer_link type-body" href="#projects">
+                    Selected work
                   </a>
                 </li>
                 <li>
-                  <a className="site_footer_link" href="#process">
-                    Process rail
+                  <a className="site_footer_link type-body" href="#process">
+                    Process
                   </a>
                 </li>
                 <li>
-                  <a className="site_footer_link" href="#manifesto">
-                    Manifesto
+                  <a className="site_footer_link type-body" href="#manifesto">
+                    Approach
                   </a>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="site_footer_col_title">Departures</h3>
+              <h3 className="site_footer_col_title type-eyebrow">Capabilities</h3>
               <ul className="site_footer_list">
                 <li>
-                  <span className="text-[14px] text-[var(--site-grey)]">
-                    Girona — May
+                  <span className="type-body text-[var(--site-grey)]">
+                    Web &amp; UI Design
                   </span>
                 </li>
                 <li>
-                  <span className="text-[14px] text-[var(--site-grey)]">
-                    Dolomites — July
+                  <span className="type-body text-[var(--site-grey)]">
+                    Interactive Motion
                   </span>
                 </li>
                 <li>
-                  <span className="text-[14px] text-[var(--site-grey)]">
-                    Pyrenees — Sept
+                  <span className="type-body text-[var(--site-grey)]">
+                    Next.js Development
                   </span>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="site_footer_col_title">Studio</h3>
+              <h3 className="site_footer_col_title type-eyebrow">Contact</h3>
               <ul className="site_footer_list">
                 <li>
                   <a
-                    className="site_footer_link"
-                    href="mailto:hello@merid.example"
+                    className="site_footer_link type-body"
+                    href="mailto:hello@example.com"
                   >
-                    hello@merid.example
+                    hello@example.com
                   </a>
                 </li>
                 <li>
-                  <span className="text-[14px] text-[var(--site-grey)]">
-                    Carrer del Nord, Girona
+                  <span className="type-body text-[var(--site-grey)]">
+                    Booking new projects
                   </span>
                 </li>
               </ul>
@@ -244,8 +372,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="site_footer_bottom">
-          <span>© 2026 Merid Field Studio</span>
+        <div className="site_footer_bottom type-caption">
+          <span>© 2026 Gowtham — Web Design &amp; Development</span>
           <span>Switzer &amp; Geist Serif</span>
         </div>
       </footer>

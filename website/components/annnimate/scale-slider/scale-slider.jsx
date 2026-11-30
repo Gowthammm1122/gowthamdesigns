@@ -19,57 +19,6 @@ if (typeof window !== 'undefined') {
   }
 }
 
-const DEFAULT_IMAGES = [
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_cyclist-profile_01.jpg?width=960&format=auto',
-    alt: 'Profile silhouette of a cyclist against a warm gradient sky',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_racer_01.jpg?width=960&format=auto',
-    alt: 'Portrait of a rider wearing wrap-around cycling eyewear',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/portrait_snowboarder_01.jpg?width=960&format=auto',
-    alt: 'Portrait of an alpine rider against an amber horizon',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_snow-figure_01.jpg?width=960&format=auto',
-    alt: 'A lone figure crossing an open snowy ridge',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=960&format=auto',
-    alt: 'A walker in a blue jacket looking over misty valleys',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_runner_01.jpg?width=960&format=auto',
-    alt: 'Trail runner in motion along a high pass',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=960&format=auto',
-    alt: 'Open tent frame looking toward alpine peaks',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=960&format=auto',
-    alt: 'Gravel cyclist descending a limestone track',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_shoe-blur_01.jpg?width=960&format=auto',
-    alt: 'Motion-blurred stride along tarmac at dusk',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_color-blur_01.jpg?width=960&format=auto',
-    alt: 'Warm twilight motion study from the road',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=960&format=auto',
-    alt: 'Sailboat resting on calm coastal water',
-  },
-  {
-    src: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&format=auto',
-    alt: 'Bird gliding above a deep green canyon',
-  },
-];
-
 const EASE_KEY = 'annnimateInOut';
 const OVERLAP = 1.5;
 const SCROLL_DAMP = 0.9;
@@ -78,7 +27,7 @@ const ScaleSlider = forwardRef(function ScaleSlider(
   {
     id = 'top',
     className = '',
-    images = DEFAULT_IMAGES,
+    images = [],
     direction = 'rtl',
     count = 'auto',
     minScale = 0.3,

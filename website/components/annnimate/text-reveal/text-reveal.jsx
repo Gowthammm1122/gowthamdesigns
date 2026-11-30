@@ -183,12 +183,12 @@ export default function TextReveal({
       ref={containerRef}
       className={`text_reveal_wrap ${className}`.trim()}
     >
-      {eyebrow ? <p className="text_reveal_eyebrow">{eyebrow}</p> : null}
+      {eyebrow ? <p className="text_reveal_eyebrow type-eyebrow">{eyebrow}</p> : null}
       <Tag
         ref={textRef}
         data-anm-scroll-text-reveal
         data-anm-type={type}
-        className="text_reveal_text"
+        className="text_reveal_text type-h2"
         style={{ visibility: 'hidden' }}
       >
         {children}

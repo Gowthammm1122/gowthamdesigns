@@ -76,11 +76,10 @@
   height: 100%;
   padding: 0 var(--fnb-margin);
   color: var(--fnb-fg, #f2f2ef);
-  transition: color 0.28s cubic-bezier(0.3, 0.9, 0.1, 1);
 }
 
-/* When sitting undocked over a light hero canvas, keep crisp dark ink; switch to light ink inside the dark pill. */
-.fnb_wrap.is-light-hero:not(.is-docked) .fnb_nav {
+/* Light hero starts with dark ink; GSAP tweens nav color in lockstep with the pill fill. */
+.fnb_wrap.is-light-hero .fnb_nav {
   color: var(--fnb-ink, #141314);
 }
 
@@ -351,8 +350,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fnb_wrap,
-  .fnb_wrap.is-hidden,
-  .fnb_nav {
+  .fnb_wrap.is-hidden {
     transition: none;
   }
 }

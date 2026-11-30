@@ -1,4 +1,3 @@
-// Demo images are from Arqe (arqe.ai). Swap them for your own before going live.
 'use client';
 
 import { forwardRef, useImperativeHandle, useRef } from 'react';
@@ -27,39 +26,6 @@ const COPY_STAGGER = 0.06;
 const LINE_PARK = 110;
 const RESIZE_DEBOUNCE = 150;
 
-const DEFAULT_PHOTOS = [
-  {
-    title: 'Day one',
-    text: 'Gravel out of Girona, ninety kilometres and <b>one long climb</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=900&format=auto',
-    alt: 'A cyclist riding a cream gravel bike down a white stone track',
-  },
-  {
-    title: 'Day two',
-    text: 'A ridge walk above the cloud line, <b>bikes left at the hut</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=900&format=auto',
-    alt: 'A walker in a blue jacket looking across misty hills',
-  },
-  {
-    title: 'Day three',
-    text: 'Camp at the col, with dinner cooked <b>before the light goes</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=900&format=auto',
-    alt: 'The open door of a tent looking out over snowy peaks and clouds',
-  },
-  {
-    title: 'Day four',
-    text: 'Down the canyon road, the fastest descent of <b>the whole week</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=900&format=auto',
-    alt: 'A bird crossing a green canyon seen from above',
-  },
-  {
-    title: 'Day five',
-    text: 'The coast by evening and <b>a swim before dinner</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=900&format=auto',
-    alt: 'A sailboat alone on a calm sea',
-  },
-];
-
 function toNumber(value, fallback) {
   const n = parseFloat(value);
   return isNaN(n) ? fallback : n;
@@ -76,9 +42,9 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
     step = 110,
     duration = 0.9,
     thumb = 22,
-    headlineTop = 'Five days',
-    headlineBottom = 'on the high road',
-    photos: photoData = DEFAULT_PHOTOS,
+    headlineTop = '',
+    headlineBottom = '',
+    photos: photoData = [],
   },
   ref
 ) {
@@ -86,6 +52,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
   const photoRefs = useRef([]);
   const titleLineRef = useRef(null);
   const textLineRef = useRef(null);
+  const linkLineRef = useRef(null);
   const numberElRef = useRef(null);
   const totalElRef = useRef(null);
   const apiRef = useRef(null);
@@ -114,6 +81,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
 
       const titleLine = titleLineRef.current;
       const textLine = textLineRef.current;
+      const linkLine = linkLineRef.current;
       const numberEl = numberElRef.current;
       const totalEl = totalElRef.current;
 
@@ -203,8 +171,32 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
         });
       }
 
+      function syncLink(el, photo) {
+        if (!el) return;
+        const href = photo?.getAttribute ? photo.getAttribute('data-href') : photo?.href;
+        const label =
+          (photo?.getAttribute ? photo.getAttribute('data-link-label') : photo?.linkLabel) ||
+          'View project';
+        if (href) {
+          el.setAttribute('href', href);
+          el.textContent = label + ' ↗';
+          el.style.display = 'inline-block';
+          if (href.startsWith('http')) {
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            el.removeAttribute('target');
+            el.removeAttribute('rel');
+          }
+        } else {
+          el.removeAttribute('href');
+          el.textContent = '';
+          el.style.display = 'none';
+        }
+      }
+
       function swapCopy(k) {
-        const lines = [titleLine, textLine].filter(Boolean);
+        const lines = [titleLine, textLine, linkLine].filter(Boolean);
         if (!lines.length) return;
         if (copyTl) copyTl.kill();
         const photo = photos[k];
@@ -219,6 +211,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
           .call(() => {
             if (titleLine) titleLine.textContent = photo.getAttribute('data-title') || '';
             if (textLine) textLine.innerHTML = photo.getAttribute('data-text') || '';
+            syncLink(linkLine, photo);
           })
           .fromTo(
             lines,
@@ -241,6 +234,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
         if (reduced) {
           if (titleLine) titleLine.textContent = photos[k].getAttribute('data-title') || '';
           if (textLine) textLine.innerHTML = photos[k].getAttribute('data-text') || '';
+          syncLink(linkLine, photos[k]);
         } else {
           swapCopy(k);
         }
@@ -331,6 +325,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
         api.kill();
         if (titleLine) titleLine.innerHTML = escapeHtml(first.title);
         if (textLine) textLine.innerHTML = first.text;
+        syncLink(linkLine, first);
       };
     },
     {
@@ -354,7 +349,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
         <TextReveal
           variant="inline"
           as="h2"
-          className="dia_headline"
+          className="dia_headline type-h2"
           type="words"
           start="top 85%"
           stagger={0.07}
@@ -374,6 +369,8 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
               data-anm-dia-photo
               data-title={photo.title}
               data-text={photo.text}
+              data-href={photo.href || ''}
+              data-link-label={photo.linkLabel || 'View project'}
             >
               <img
                 className="dia_img"
@@ -387,7 +384,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
         </div>
 
         <div className="dia_copy">
-          <p className="dia_title">
+          <p className="dia_title type-h3">
             <span
               ref={titleLineRef}
               className="dia_line"
@@ -395,7 +392,7 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
               dangerouslySetInnerHTML={{ __html: escapeHtml(first.title) }}
             />
           </p>
-          <p className="dia_text">
+          <p className="dia_text type-body">
             <span
               ref={textLineRef}
               className="dia_line"
@@ -403,11 +400,23 @@ const DiagonalGallery = forwardRef(function DiagonalGallery(
               dangerouslySetInnerHTML={{ __html: first.text }}
             />
           </p>
+          <p className="dia_link_wrap">
+            <a
+              ref={linkLineRef}
+              className="dia_line dia_link type-caption"
+              href={first.href || undefined}
+              target={first.href?.startsWith('http') ? '_blank' : undefined}
+              rel={first.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+              style={{ display: first.href ? 'inline-block' : 'none' }}
+            >
+              {first.href ? `${first.linkLabel || 'View project'} ↗` : ''}
+            </a>
+          </p>
         </div>
 
         <p className="dia_count" aria-hidden="true">
           <span ref={numberElRef} className="dia_number" data-anm-dia-number />{' '}
-          <span ref={totalElRef} className="dia_total" data-anm-dia-total />
+          <span ref={totalElRef} className="dia_total type-caption" data-anm-dia-total />
         </p>
       </div>
     </section>

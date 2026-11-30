@@ -17,9 +17,9 @@ const geistSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Merid — High Road Expeditions & Objects",
+  title: "Gowtham — Independent Web Designer & Developer",
   description:
-    "Guided gravel, alpine ridge, and coastal journeys crafted for riders who go past the last road.",
+    "Design thinking and technical craft for high-impact websites, interactive motion, and modern web applications.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
