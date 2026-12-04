@@ -14,6 +14,7 @@ export interface FloatingNavbarProps {
   offset?: number;
   mark?: string;
   wordmark?: string;
+  logoHref?: string;
   links?: FloatingNavbarLink[];
   ctaLabel?: string;
   ctaHref?: string;

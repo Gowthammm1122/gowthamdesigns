@@ -7,13 +7,9 @@ import DiagonalGallery from './annnimate/diagonal-gallery/diagonal-gallery';
 import ProcessRail from './annnimate/process-rail/process-rail';
 import TextReveal from './annnimate/text-reveal/text-reveal';
 import StackingCards from './annnimate/stacking-cards/stacking-cards';
+import CtaSection from './CtaSection';
 import Footer from './Footer';
-
-const NAV_LINKS = [
-  { label: 'Work', href: '#projects' },
-  { label: 'Process', href: '#process' },
-  { label: 'Approach', href: '#manifesto' },
-];
+import { GALLERY_PHOTOS, SITE_NAV_LINKS } from '@/data/works';
 
 // Placeholder showcase slides — replace URLs and alt text with your own project screenshots.
 const HERO_SLIDES = [
@@ -67,49 +63,6 @@ const HERO_SLIDES = [
   },
 ];
 
-const PROJECTS = [
-  {
-    title: 'Dr. P. Annamalai IAS Academy',
-    text: 'Admissions portal, course architecture, and <b>app launch experience</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=900&format=auto',
-    alt: 'Dr. P. Annamalai IAS Academy web platform preview',
-    href: '/projects/annamalai-ias-academy',
-    linkLabel: 'View case study',
-  },
-  {
-    title: 'Multivista Global',
-    text: 'Unified digital architecture across distribution, <b>smart and print manufacturing</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=900&format=auto',
-    alt: 'Multivista Global corporate web platform preview',
-    href: '/projects/multivista-global',
-    linkLabel: 'View case study',
-  },
-  {
-    title: 'CarbonMax',
-    text: 'Responsive product showcase with an <b>interactive configurator flow</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=900&format=auto',
-    alt: 'CarbonMax industrial web design preview',
-    href: '/projects/carbonmax',
-    linkLabel: 'View project',
-  },
-  {
-    title: 'NowPurchase',
-    text: 'High-conversion industrial landing experience built for <b>clarity and speed</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=900&format=auto',
-    alt: 'NowPurchase web architecture preview',
-    href: '/projects/nowpurchase',
-    linkLabel: 'View project',
-  },
-  {
-    title: 'Yaazh Homes',
-    text: 'Editorial property showcase crafted around <b>spatial storytelling</b>.',
-    image: 'https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=900&format=auto',
-    alt: 'Yaazh Homes real estate website preview',
-    href: '/projects/yaazh-homes',
-    linkLabel: 'View project',
-  },
-];
-
 const PROCESS_STEPS = [
   {
     num: '01',
@@ -143,27 +96,37 @@ const PROCESS_STEPS = [
 
 const CRAFT_CARDS = [
   {
-    label: '',
+    label: 'The independent advantage',
+    description:
+      'Senior-level design and front-end craft without agency handoffs, layers, or bloat.',
     src: '/benefits/1.webp',
     alt: 'The independent advantage — ocean waves at sunrise',
   },
   {
-    label: '',
+    label: 'No middlemen. Just us.',
+    description:
+      'You work directly with the person designing your layouts and writing every line of code.',
     src: '/benefits/2.webp',
     alt: 'No middlemen. Just us. — misty mountain ridges at dawn',
   },
   {
-    label: '',
+    label: 'Your project, my priority.',
+    description:
+      'I take on limited engagements at once so your launch timeline and feedback stay front and center.',
     src: '/benefits/3.webp',
     alt: 'Your project, my priority. — warm architectural concrete space',
   },
   {
-    label: '',
+    label: 'Design meets development.',
+    description:
+      'Typography, motion, and Next.js engineering are built together from day one — nothing gets lost in translation.',
     src: '/benefits/4.webp',
     alt: 'Design meets development. — sunlit alpine peaks above clouds',
   },
   {
-    label: '',
+    label: 'Less overhead. More value.',
+    description:
+      'Your budget goes straight into thoughtful strategy, custom interaction, and production speed.',
     src: '/benefits/5.webp',
     alt: 'Less overhead. More value. — golden ridge at sunrise',
   },
@@ -186,9 +149,10 @@ export default function HomePage() {
         offset={12}
         mark="G"
         wordmark="Gowtham"
-        links={NAV_LINKS}
+        logoHref="/"
+        links={SITE_NAV_LINKS}
         ctaLabel="Contact"
-        ctaHref="#contact"
+        ctaHref="/contact"
         heroTheme="light"
         hideStartRef={footerRef}
       />
@@ -252,7 +216,7 @@ export default function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
-                href="#contact"
+                href="/contact"
                 className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--site-ink)] px-5 text-sm font-medium text-[var(--site-fg)] transition-colors hover:bg-[var(--site-accent)] hover:text-[var(--site-on-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
               >
                 Start a project
@@ -272,7 +236,7 @@ export default function HomePage() {
           thumb={22}
           headlineTop="A collection"
           headlineBottom="of thoughtful work."
-          photos={PROJECTS}
+          photos={GALLERY_PHOTOS}
         />
 
         {/* 3. Process Rail */}
@@ -304,18 +268,36 @@ export default function HomePage() {
           <strong>fast, memorable digital experiences</strong>.
         </TextReveal>
 
-        {/* 5. Stacking Cards Highlights */}
+        {/* 5. Stacking Cards Advantages */}
         <StackingCards
           id="highlights"
-          ariaLabel="Craft highlights"
+          ariaLabel="Advantages of working together"
+          eyebrow="Why work with me"
+          headingTop="Built for speed,"
+          headingBottom="clarity & direct craft."
+          intro="Scrolling through each card walks through what partnering with an independent designer and developer looks like."
           cards={CRAFT_CARDS}
           stepHeight={50}
           scrub={0.5}
           radius={16}
         />
+
+        {/* 6. Reusable Call to Action */}
+        <CtaSection
+          id="cta"
+          eyebrow="Start a project"
+          heading="Ready to bring your"
+          headingMuted="next website to life?"
+          description="Share what you are building, your timeline, and your goals. I take on a small number of projects at a time so every build gets direct attention."
+          primaryLabel="Book a discovery call"
+          primaryHref="/contact"
+          secondaryLabel="See all works"
+          secondaryHref="/works"
+          metaNote="Typically replies within 24 hours"
+        />
       </main>
 
-      {/* 6. Footer */}
+      {/* 7. Footer */}
       <Footer ref={footerRef} />
     </div>
   );

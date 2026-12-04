@@ -1,8 +1,9 @@
 'use client';
 
 import { forwardRef } from 'react';
+import Link from 'next/link';
 import TextReveal from './annnimate/text-reveal/text-reveal';
- import DinoGame from './DinoGame';
+import DinoGame from './DinoGame';
 
 const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
   return (
@@ -38,29 +39,29 @@ const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
             <h3 className="site_footer_col_title type-eyebrow">Sections</h3>
             <ul className="site_footer_list">
               <li>
-                <a className="site_footer_link type-body" href="#top">
+                <Link className="site_footer_link type-body" href="/">
                   Overview
-                </a>
+                </Link>
               </li>
               <li>
-                <a className="site_footer_link type-body" href="#projects">
-                  Selected work
-                </a>
+                <Link className="site_footer_link type-body" href="/works">
+                  Selected works
+                </Link>
               </li>
               <li>
-                <a className="site_footer_link type-body" href="#process">
+                <Link className="site_footer_link type-body" href="/#process">
                   Process
-                </a>
+                </Link>
               </li>
               <li>
-                <a className="site_footer_link type-body" href="#manifesto">
+                <Link className="site_footer_link type-body" href="/#manifesto">
                   Approach
-                </a>
+                </Link>
               </li>
               <li>
-                <a className="site_footer_link type-body" href="#highlights">
+                <Link className="site_footer_link type-body" href="/#highlights">
                   Highlights
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -90,11 +91,16 @@ const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
             <h3 className="site_footer_col_title type-eyebrow">Contact</h3>
             <ul className="site_footer_list">
               <li>
+                <Link className="site_footer_link type-body" href="/contact">
+                  Start a project
+                </Link>
+              </li>
+              <li>
                 <a
                   className="site_footer_link type-body"
-                  href="mailto:siddarthgowtham7@gmail.com"
+                  href="mailto:hello@example.com"
                 >
-                  siddarthgowtham7@gmail.com
+                  hello@example.com
                 </a>
               </li>
               <li>
@@ -107,12 +113,11 @@ const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
         </div>
       </div>
 
-      {/* Seamless Interactive Ending */}
-      <DinoGame contactHref="mailto:siddarthgowtham7@gmail.com" />
+      {/* Playable Chrome Offline Dino Game */}
+      <DinoGame />
 
       <div className="site_footer_bottom type-caption">
-        <span>© 2026 Gowtham A — UI/UX Design &amp; Frontend Development</span>
-        <span>Built with Next.js &amp; GSAP</span>
+        <span>© 2026 Gowtham — Web Design &amp; Development</span>
       </div>
     </footer>
   );

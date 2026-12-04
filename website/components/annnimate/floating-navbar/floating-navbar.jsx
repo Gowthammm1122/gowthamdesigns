@@ -1,6 +1,8 @@
 'use client';
 
 import { forwardRef, useImperativeHandle, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { CustomEase } from 'gsap/CustomEase';
@@ -46,15 +48,17 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
     offset = 12,
     mark = '',
     wordmark = '',
+    logoHref = '/',
     links = [],
     ctaLabel = '',
-    ctaHref = '#contact',
+    ctaHref = '/contact',
     heroTheme = 'light',
     hideStartRef = null,
     hideStart = null,
   },
   ref
 ) {
+  const pathname = usePathname();
   const headerRef = useRef(null);
   const bgRef = useRef(null);
   const navRef = useRef(null);
@@ -516,7 +520,7 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
       <div ref={bgRef} className="fnb_bg" data-anm-fnb-bg aria-hidden="true" />
 
       <nav ref={navRef} className="fnb_nav" data-anm-fnb-nav aria-label="Primary">
-        <a ref={logoRef} className="fnb_logo" data-anm-fnb-logo href="#top" aria-label={wordmark}>
+        <Link ref={logoRef} className="fnb_logo" data-anm-fnb-logo href={logoHref} aria-label={wordmark}>
           <span className="fnb_logo_text" data-anm-fnb-logo-text aria-hidden="true">
             <span className="fnb_logo_mark">{keep}</span>
             {rest ? (
@@ -527,23 +531,31 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
               </span>
             ) : null}
           </span>
-        </a>
+        </Link>
 
         <ul className="fnb_links">
-          {links.map((link, i) => (
-            <li key={link.label} className="fnb_links_item">
-              <a
-                ref={(el) => {
-                  linkRefs.current[i] = el;
-                }}
-                className="fnb_link"
-                data-anm-fnb-link
-                href={link.href || '#'}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link, i) => {
+            const href = link.href || '#';
+            const isActive =
+              href === '/works'
+                ? pathname === '/works' || pathname.startsWith('/works/')
+                : href !== '/' && !href.startsWith('/#') && !href.startsWith('#') && pathname === href;
+            return (
+              <li key={link.label} className="fnb_links_item">
+                <Link
+                  ref={(el) => {
+                    linkRefs.current[i] = el;
+                  }}
+                  className="fnb_link"
+                  data-anm-fnb-link
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div ref={actionsRef} className="fnb_actions">
@@ -557,23 +569,37 @@ const FloatingNavbar = forwardRef(function FloatingNavbar(
             Menu
           </button>
 
-          <a ref={ctaRef} className="fnb_cta" data-anm-fnb-cta href={ctaHref}>
+          <Link
+            ref={ctaRef}
+            className="fnb_cta"
+            data-anm-fnb-cta
+            href={ctaHref}
+            aria-current={pathname === ctaHref ? 'page' : undefined}
+          >
             {ctaLabel}
-          </a>
+          </Link>
         </div>
 
         <ul ref={mobileMenuRef} id="fnb-mobile-menu" className="fnb_mobile_menu" popover="auto">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a
-                className="fnb_mobile_link"
-                href={link.href || '#'}
-                onClick={closeMobileMenu}
-              >
-                <span>{link.label}</span>
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const href = link.href || '#';
+            const isActive =
+              href === '/works'
+                ? pathname === '/works' || pathname.startsWith('/works/')
+                : href !== '/' && !href.startsWith('/#') && !href.startsWith('#') && pathname === href;
+            return (
+              <li key={link.label}>
+                <Link
+                  className="fnb_mobile_link"
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={closeMobileMenu}
+                >
+                  <span>{link.label}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

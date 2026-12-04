@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomEase } from 'gsap/CustomEase';
+import TextReveal from '../text-reveal/text-reveal';
 import './stacking-cards.css';
 
 if (typeof window !== 'undefined') {
@@ -45,6 +46,11 @@ const StackingCards = forwardRef(function StackingCards(
   {
     id = undefined,
     className = '',
+    eyebrow = '',
+    headingTop = '',
+    headingBottom = '',
+    intro = '',
+    showCardLabel = false,
     cards = [],
     ariaLabel = '',
     stepHeight = 50,
@@ -70,6 +76,8 @@ const StackingCards = forwardRef(function StackingCards(
   const textRefs = useRef([]);
   const numRefs = useRef([]);
   const tickRefs = useRef([]);
+  const listItemRefs = useRef([]);
+  const listBtnRefs = useRef([]);
   const apiRef = useRef(null);
   const [buildId, setBuildId] = useState(0);
 
@@ -96,6 +104,8 @@ const StackingCards = forwardRef(function StackingCards(
       if (!root || items.length < 2 || items.some((c) => !c.clip || !c.fig || !c.card)) return;
       const nums = items.map((_, i) => numRefs.current[i]).filter(Boolean);
       const ticks = items.map((_, i) => tickRefs.current[i]).filter(Boolean);
+      const listItems = items.map((_, i) => listItemRefs.current[i]).filter(Boolean);
+      const listBtns = items.map((_, i) => listBtnRefs.current[i]).filter(Boolean);
 
       const cfg = {
         stepHeight: readNum(stepHeight, 50, 20, 150),
@@ -216,6 +226,13 @@ const StackingCards = forwardRef(function StackingCards(
           if (k === i) t.setAttribute('aria-current', 'true');
           else t.removeAttribute('aria-current');
         });
+        listItems.forEach((li, k) => {
+          li.classList.toggle('is-active', k === i);
+        });
+        listBtns.forEach((btn, k) => {
+          if (k === i) btn.setAttribute('aria-current', 'true');
+          else btn.removeAttribute('aria-current');
+        });
         if (!nums.length) return;
         if (now || prev < 0) {
           nums.forEach((d, k) =>
@@ -286,6 +303,8 @@ const StackingCards = forwardRef(function StackingCards(
         gsap.killTweensOf(rolled);
         gsap.set(rolled, { clearProps: 'transform' });
         ticks.forEach((t) => t.removeAttribute('aria-current'));
+        listItems.forEach((li, k) => li.classList.toggle('is-active', k === 0));
+        listBtns.forEach((btn) => btn.removeAttribute('aria-current'));
         tl = null;
       }
 
@@ -352,6 +371,8 @@ const StackingCards = forwardRef(function StackingCards(
     '--stk-radius': readNum(radius, 4, 0, 40) + 'px',
   };
 
+  const hasSide = Boolean(eyebrow || headingTop || intro || cards.some((c) => c.description));
+
   return (
     <section
       id={id}
@@ -362,102 +383,182 @@ const StackingCards = forwardRef(function StackingCards(
       style={style}
     >
       <div className="stk_stage">
-        <div className="stk_view">
-          <ol className="stk_frame">
-            {cards.map((card, i) => (
-              <li
-                key={i}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
-                className="stk_card"
-                data-anm-stk-card
-              >
-                <div
-                  ref={(el) => {
-                    clipRefs.current[i] = el;
-                  }}
-                  className="stk_clip"
-                  data-anm-stk-clip
+        <div className={hasSide ? 'stk_grid' : undefined}>
+          {hasSide ? (
+            <div className="stk_side">
+              {eyebrow ? (
+                <TextReveal
+                  variant="inline"
+                  as="p"
+                  className="stk_eyebrow type-eyebrow"
+                  type="words"
+                  start="top 88%"
+                  stagger={0.04}
                 >
-                  <figure
-                    ref={(el) => {
-                      figRefs.current[i] = el;
-                    }}
-                    className="stk_fig"
-                    data-anm-stk-fig
-                  >
-                    <img
-                      ref={(el) => {
-                        imgRefs.current[i] = el;
-                      }}
-                      className="stk_img"
-                      src={card.src}
-                      alt={card.alt || ''}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {card.label ? (
-                      <figcaption
-                        ref={(el) => {
-                          labelRefs.current[i] = el;
-                        }}
-                        className="stk_label type-h3"
-                        data-anm-stk-label
-                      >
-                        <span
-                          ref={(el) => {
-                            textRefs.current[i] = el;
-                          }}
-                          className="stk_label_text"
-                        >
-                          {card.label}
-                        </span>
-                      </figcaption>
-                    ) : null}
-                    <span className="stk_card_index type-caption" aria-hidden="true">
-                      {pad2(i + 1)}
-                    </span>
-                  </figure>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <nav className="stk_index" data-anm-stk-index aria-label="Card index">
-            {cards.length >= 2 ? (
-              <>
-                <span className="stk_count" aria-hidden="true">
-                  <span className="stk_num">
-                    {cards.map((_, i) => (
-                      <span
-                        key={i}
-                        ref={(el) => {
-                          numRefs.current[i] = el;
-                        }}
-                      >
-                        {pad2(i + 1)}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="stk_total">{'/ ' + pad2(cards.length)}</span>
-                </span>
-                <span className="stk_ticks">
+                  {eyebrow}
+                </TextReveal>
+              ) : null}
+
+              {headingTop ? (
+                <TextReveal
+                  variant="inline"
+                  as="h2"
+                  className="stk_heading type-h2"
+                  type="words"
+                  start="top 86%"
+                  stagger={0.06}
+                >
+                  {headingTop}{' '}
+                  {headingBottom ? (
+                    <span className="stk_heading_dim">{headingBottom}</span>
+                  ) : null}
+                </TextReveal>
+              ) : null}
+
+              {intro ? (
+                <TextReveal
+                  variant="inline"
+                  as="p"
+                  className="stk_intro type-body"
+                  type="lines"
+                  start="top 88%"
+                  stagger={0.08}
+                >
+                  {intro}
+                </TextReveal>
+              ) : null}
+
+              {cards.length ? (
+                <ol className="stk_list" aria-label="Advantages list">
                   {cards.map((card, i) => (
-                    <button
+                    <li
                       key={i}
                       ref={(el) => {
-                        tickRefs.current[i] = el;
+                        listItemRefs.current[i] = el;
                       }}
-                      type="button"
-                      className="stk_tick"
-                      aria-label={nameOf(card)}
-                      onClick={() => handleTick(i)}
-                    />
+                      className={'stk_list_item' + (i === 0 ? ' is-active' : '')}
+                    >
+                      <button
+                        ref={(el) => {
+                          listBtnRefs.current[i] = el;
+                        }}
+                        type="button"
+                        className="stk_list_btn"
+                        aria-current={i === 0 ? 'true' : undefined}
+                        onClick={() => handleTick(i)}
+                      >
+                        <span className="stk_list_num type-caption">{pad2(i + 1)}</span>
+                        <span className="stk_list_title type-body">{card.label}</span>
+                        {card.description ? (
+                          <span className="stk_list_desc type-caption">
+                            {card.description}
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
                   ))}
-                </span>
-              </>
-            ) : null}
-          </nav>
+                </ol>
+              ) : null}
+            </div>
+          ) : null}
+
+          <div className="stk_view">
+            <ol className="stk_frame">
+              {cards.map((card, i) => (
+                <li
+                  key={i}
+                  ref={(el) => {
+                    cardRefs.current[i] = el;
+                  }}
+                  className="stk_card"
+                  data-anm-stk-card
+                >
+                  <div
+                    ref={(el) => {
+                      clipRefs.current[i] = el;
+                    }}
+                    className="stk_clip"
+                    data-anm-stk-clip
+                  >
+                    <figure
+                      ref={(el) => {
+                        figRefs.current[i] = el;
+                      }}
+                      className="stk_fig"
+                      data-anm-stk-fig
+                    >
+                      <img
+                        ref={(el) => {
+                          imgRefs.current[i] = el;
+                        }}
+                        className="stk_img"
+                        src={card.src}
+                        alt={card.alt || ''}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {showCardLabel && card.label ? (
+                        <figcaption
+                          ref={(el) => {
+                            labelRefs.current[i] = el;
+                          }}
+                          className="stk_label type-h3"
+                          data-anm-stk-label
+                        >
+                          <span
+                            ref={(el) => {
+                              textRefs.current[i] = el;
+                            }}
+                            className="stk_label_text"
+                          >
+                            {card.label}
+                          </span>
+                        </figcaption>
+                      ) : null}
+                      <span className="stk_card_index type-caption" aria-hidden="true">
+                        {pad2(i + 1)}
+                      </span>
+                    </figure>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <nav className="stk_index" data-anm-stk-index aria-label="Card index">
+              {cards.length >= 2 ? (
+                <>
+                  <span className="stk_count" aria-hidden="true">
+                    <span className="stk_num">
+                      {cards.map((_, i) => (
+                        <span
+                          key={i}
+                          ref={(el) => {
+                            numRefs.current[i] = el;
+                          }}
+                        >
+                          {pad2(i + 1)}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="stk_total">{'/ ' + pad2(cards.length)}</span>
+                  </span>
+                  <span className="stk_ticks">
+                    {cards.map((card, i) => (
+                      <button
+                        key={i}
+                        ref={(el) => {
+                          tickRefs.current[i] = el;
+                        }}
+                        type="button"
+                        className="stk_tick"
+                        aria-label={nameOf(card)}
+                        onClick={() => handleTick(i)}
+                      />
+                    ))}
+                  </span>
+                </>
+              ) : null}
+            </nav>
+          </div>
         </div>
       </div>
     </section>

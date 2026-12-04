@@ -1,5 +1,6 @@
 export interface StackingCardItem {
   label: string;
+  description?: string;
   src: string;
   alt?: string;
 }
@@ -7,6 +8,11 @@ export interface StackingCardItem {
 export interface StackingCardsProps {
   id?: string;
   className?: string;
+  eyebrow?: string;
+  headingTop?: string;
+  headingBottom?: string;
+  intro?: string;
+  showCardLabel?: boolean;
   cards?: StackingCardItem[];
   ariaLabel?: string;
   stepHeight?: number;

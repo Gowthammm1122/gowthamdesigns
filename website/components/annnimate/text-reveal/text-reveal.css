@@ -92,9 +92,7 @@
   align-content: center;
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: var(--tr-margin);
+  padding: clamp(56px, 8vh, 96px) var(--tr-margin);
   background: var(--tr-bg);
   color: var(--tr-fg);
   font-family: var(--tr-sans);

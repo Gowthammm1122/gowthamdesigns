@@ -153,6 +153,12 @@
   opacity: 1;
 }
 
+.fnb_link[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+
 .fnb_actions {
   grid-column: 3;
   justify-self: end;
