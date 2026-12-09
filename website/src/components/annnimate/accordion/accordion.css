@@ -1,0 +1,127 @@
+.accordion_section {
+  --acc-bg: var(--site-bg, #f2f2ef);
+  --acc-tile: var(--site-tile, #fafaf8);
+  --acc-fg: var(--site-ink, #141314);
+  --acc-grey: var(--site-grey, #6e6e6a);
+  --acc-muted: var(--site-muted, #9a9a96);
+  --acc-line: var(--site-line, rgba(20, 19, 20, 0.12));
+  --acc-focus: var(--site-focus, rgba(16, 16, 16, 0.35));
+  --acc-accent: var(--site-accent, #33452d);
+  --acc-label: clamp(18px, 1.35vw, 24px);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  border-top: 1px solid var(--acc-line);
+}
+
+/* Individual accordion item */
+.accordion_item {
+  border-bottom: 1px solid var(--acc-line);
+}
+
+/* Trigger button */
+.accordion_trigger {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  padding: 1.35rem 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: var(--acc-grey);
+  transition: color 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
+}
+
+.accordion_trigger:hover,
+.accordion_trigger[aria-expanded="true"] {
+  color: var(--acc-fg);
+}
+
+.accordion_trigger:focus {
+  outline: none;
+}
+
+.accordion_trigger:focus-visible {
+  outline: 2px solid var(--acc-fg);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Question text */
+.accordion_title {
+  font-size: var(--acc-label);
+  font-weight: 400;
+  color: inherit;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Icon container */
+.accordion_icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: inherit;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Content wrapper */
+.accordion_content {
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+/* Answer text */
+.accordion_text {
+  max-width: 56ch;
+  padding-bottom: 1.5rem;
+  font-size: 15px;
+  color: var(--acc-grey);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Split text lines */
+.accordion_split_line {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion_trigger,
+  .accordion_icon,
+  .accordion_content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .accordion_item {
+    border-width: 2px;
+  }
+
+  .accordion_trigger:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (max-width: 479px) {
+  .accordion_trigger {
+    padding: 1.05rem 0;
+  }
+
+  .accordion_text {
+    padding-bottom: 1.15rem;
+  }
+}
