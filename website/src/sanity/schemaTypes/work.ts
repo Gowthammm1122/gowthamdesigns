@@ -2,14 +2,8 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const workType = defineType({
   name: 'work',
-  title: 'Work / Case Study',
+  title: 'Project',
   type: 'document',
-  groups: [
-    { name: 'general', title: 'General Info', default: true },
-    { name: 'home', title: 'Home Selected Works' },
-    { name: 'media', title: 'Media & Screens' },
-    { name: 'caseStudy', title: 'Case Study Details' },
-  ],
   orderings: [
     {
       title: 'Display Order',
@@ -20,34 +14,22 @@ export const workType = defineType({
       ],
     },
     {
-      title: 'Home Page Order',
-      name: 'homeOrderAsc',
-      by: [
-        { field: 'featuredOnHome', direction: 'desc' },
-        { field: 'homeOrder', direction: 'asc' },
-        { field: 'order', direction: 'asc' },
-      ],
-    },
-    {
       title: 'Year (Newest First)',
       name: 'yearDesc',
       by: [{ field: 'year', direction: 'desc' }],
     },
   ],
   fields: [
-    // General Info
     defineField({
       name: 'title',
       title: 'Project Title',
       type: 'string',
-      group: 'general',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
+      title: 'URL Slug',
       type: 'slug',
-      group: 'general',
       options: {
         source: 'title',
         maxLength: 96,
@@ -55,202 +37,94 @@ export const workType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'index',
-      title: 'Display Index (e.g. 01, 02)',
-      type: 'string',
-      group: 'general',
-      initialValue: '01',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
       name: 'order',
-      title: 'Works Page Sort Order',
+      title: 'Display Order',
       type: 'number',
-      group: 'general',
-      description: 'Lower numbers appear first on /works (e.g. 1, 2, 3).',
-      initialValue: 1,
+      description: 'Optional number (1, 2, 3...) to control sort order.',
     }),
-    defineField({
-      name: 'client',
-      title: 'Client Name',
-      type: 'string',
-      group: 'general',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'year',
-      title: 'Year',
-      type: 'string',
-      group: 'general',
-      initialValue: '2025',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'category',
-      title: 'Category',
-      type: 'string',
-      group: 'general',
-      options: {
-        list: [
-          { title: 'Education', value: 'Education' },
-          { title: 'Enterprise', value: 'Enterprise' },
-          { title: 'Industrial', value: 'Industrial' },
-          { title: 'Real Estate', value: 'Real Estate' },
-          { title: 'SaaS', value: 'SaaS' },
-          { title: 'Agency', value: 'Agency' },
-          { title: 'Portfolio', value: 'Portfolio' },
-        ],
-      },
-      initialValue: 'Enterprise',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'role',
-      title: 'Your Role',
-      type: 'string',
-      group: 'general',
-      initialValue: 'UI/UX Design & Front-End Development',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'timeline',
-      title: 'Timeline',
-      type: 'string',
-      group: 'general',
-      initialValue: '4 weeks',
-    }),
-    defineField({
-      name: 'summary',
-      title: 'Short Summary',
-      type: 'text',
-      rows: 3,
-      group: 'general',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'liveUrl',
-      title: 'Live Website URL',
-      type: 'url',
-      group: 'general',
-      description: 'Leave empty to display "In deployment" on the detail page.',
-    }),
-
-    // Home Selected Works Controls (shown in both General Info & Home tabs)
     defineField({
       name: 'featuredOnHome',
       title: 'Show in Home Page Selected Works',
       type: 'boolean',
-      group: ['general', 'home'],
-      description:
-        'Enable this to display this project inside the Selected Works showcase on the home page.',
+      description: 'Turn on to feature this project on the home page.',
       initialValue: false,
-    }),
-    defineField({
-      name: 'homeOrder',
-      title: 'Home Page Order',
-      type: 'number',
-      group: ['general', 'home'],
-      description:
-        'Controls order on the home page when Featured is enabled (lower numbers first).',
-      hidden: ({ document }) => !document?.featuredOnHome,
     }),
     defineField({
       name: 'homeImage',
       title: 'Home Page Cover Image (3:4 Portrait)',
       type: 'image',
-      group: ['general', 'home', 'media'],
       options: { hotspot: true },
       description:
-        'Dedicated portrait image for Home Page Selected Works (3:4 aspect ratio, e.g. 900×1200px). Falls back to Cover Image if left empty.',
+        'Upload a 3:4 portrait image (e.g. 900×1200) for the Home Page Selected Works gallery.',
       hidden: ({ document }) => !document?.featuredOnHome,
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const doc = context.document as { featuredOnHome?: boolean } | undefined;
+          if (doc?.featuredOnHome && !value) {
+            return 'Please upload a 3:4 portrait image for the home page.';
+          }
+          return true;
+        }),
       fields: [
         defineField({
           name: 'alt',
           title: 'Alt Text',
           type: 'string',
-          description: 'Describe the home page portrait image for accessibility.',
         }),
       ],
-    }),
-    defineField({
-      name: 'homeImageUrl',
-      title: 'Home Page External Image URL (Optional Fallback)',
-      type: 'url',
-      group: ['home', 'media'],
-      description: 'Used automatically if no Home Page Cover Image is uploaded above.',
-      hidden: ({ document }) => !document?.featuredOnHome,
     }),
     defineField({
       name: 'galleryText',
-      title: 'Home Gallery Caption',
+      title: 'Home Page Caption',
       type: 'string',
-      group: 'home',
-      description:
-        'One-line caption shown on the home page gallery card (supports <b>bold</b> tags).',
+      description: 'Short 1-line description shown on the home page.',
+      hidden: ({ document }) => !document?.featuredOnHome,
     }),
-    defineField({
-      name: 'linkLabel',
-      title: 'Card Link Label',
-      type: 'string',
-      group: 'home',
-      initialValue: 'View case study',
-    }),
-
-    // Media & Screens
     defineField({
       name: 'coverImage',
-      title: 'Cover Image',
+      title: 'Cover Image (Landscape)',
       type: 'image',
-      group: 'media',
       options: { hotspot: true },
+      description: 'Used on the Works grid and detail page walkthrough.',
+      validation: (rule) => rule.required(),
       fields: [
         defineField({
           name: 'alt',
           title: 'Alt Text',
           type: 'string',
-          description: 'Describe the project screenshot for accessibility.',
         }),
       ],
     }),
     defineField({
-      name: 'coverImageUrl',
-      title: 'External Cover Image URL (Optional Fallback)',
-      type: 'url',
-      group: 'media',
-      description: 'Used automatically if no Cover Image is uploaded above.',
-    }),
-    defineField({
-      name: 'alt',
-      title: 'Default Image Alt Text',
-      type: 'string',
-      group: 'media',
-    }),
-    defineField({
       name: 'walkthroughVideo',
-      title: 'Walkthrough Video File (MP4 / WebM)',
+      title: 'Walkthrough Video (Optional)',
       type: 'file',
-      group: 'media',
       options: {
         accept: 'video/*',
       },
-      description: 'Upload a looping walkthrough screen recording.',
-    }),
-    defineField({
-      name: 'videoUrl',
-      title: 'External Walkthrough Video URL (Optional Fallback)',
-      type: 'url',
-      group: 'media',
-      description: 'Used if no video file is uploaded directly to Sanity.',
+      description: 'Upload an MP4 or WebM video for the detail page player.',
     }),
     defineField({
       name: 'gallery',
-      title: 'Case Study Screenshots',
+      title: 'Project Screenshots',
       type: 'array',
-      group: 'media',
       of: [
+        defineArrayMember({
+          type: 'image',
+          title: 'Screenshot',
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Caption / Alt Text',
+              type: 'string',
+            }),
+          ],
+        }),
         defineArrayMember({
           type: 'object',
           name: 'galleryShot',
+          title: 'Screenshot (Existing Format)',
           fields: [
             defineField({
               name: 'image',
@@ -266,39 +140,19 @@ export const workType = defineType({
               ],
             }),
             defineField({
-              name: 'imageUrl',
-              title: 'External Screenshot URL (Optional Fallback)',
-              type: 'url',
-            }),
-            defineField({
               name: 'alt',
               title: 'Caption / Alt Text',
               type: 'string',
-            }),
-            defineField({
-              name: 'layout',
-              title: 'Layout Hint',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Full Width', value: 'full' },
-                  { title: 'Half Width', value: 'half' },
-                ],
-                layout: 'radio',
-              },
-              initialValue: 'full',
             }),
           ],
           preview: {
             select: {
               title: 'alt',
-              subtitle: 'layout',
               media: 'image',
             },
-            prepare({ title, subtitle, media }) {
+            prepare({ title, media }) {
               return {
-                title: title || 'Screen',
-                subtitle: subtitle ? `Layout: ${subtitle}` : 'Screen shot',
+                title: title || 'Screenshot',
                 media,
               };
             },
@@ -306,33 +160,81 @@ export const workType = defineType({
         }),
       ],
     }),
-
-    // Case Study Details
+    defineField({
+      name: 'category',
+      title: 'Category',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Education', value: 'Education' },
+          { title: 'Enterprise', value: 'Enterprise' },
+          { title: 'Industrial', value: 'Industrial' },
+          { title: 'Real Estate', value: 'Real Estate' },
+          { title: 'SaaS', value: 'SaaS' },
+          { title: 'Agency', value: 'Agency' },
+          { title: 'Portfolio', value: 'Portfolio' },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'client',
+      title: 'Client Name',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'timeline',
+      title: 'Timeline',
+      type: 'string',
+    }),
+    defineField({
+      name: 'liveUrl',
+      title: 'Live Website URL',
+      type: 'url',
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Summary',
+      type: 'text',
+      rows: 3,
+      validation: (rule) => rule.required(),
+    }),
     defineField({
       name: 'deliverables',
-      title: 'Deliverables',
+      title: 'Tags / Deliverables',
       type: 'array',
-      group: 'caseStudy',
       of: [defineArrayMember({ type: 'string' })],
     }),
     defineField({
       name: 'metrics',
-      title: 'Outcome Metrics',
+      title: 'Result Highlight (Optional)',
       type: 'array',
-      group: 'caseStudy',
       of: [
         defineArrayMember({
           type: 'object',
           fields: [
             defineField({
               name: 'value',
-              title: 'Metric Value (e.g. 2.4x, 98, < 1.1s)',
+              title: 'Value (e.g. 2.4x, 98)',
               type: 'string',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'label',
-              title: 'Metric Label',
+              title: 'Label (e.g. Conversion lift)',
               type: 'string',
               validation: (rule) => rule.required(),
             }),
@@ -343,64 +245,19 @@ export const workType = defineType({
         }),
       ],
     }),
-    defineField({
-      name: 'challenge',
-      title: 'The Challenge',
-      type: 'text',
-      rows: 4,
-      group: 'caseStudy',
-    }),
-    defineField({
-      name: 'approach',
-      title: 'Design & Engineering Approach',
-      type: 'text',
-      rows: 4,
-      group: 'caseStudy',
-    }),
-    defineField({
-      name: 'highlights',
-      title: 'Execution Highlights',
-      type: 'array',
-      group: 'caseStudy',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'heading',
-              title: 'Heading',
-              type: 'string',
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: 'detail',
-              title: 'Detail',
-              type: 'text',
-              rows: 3,
-              validation: (rule) => rule.required(),
-            }),
-          ],
-          preview: {
-            select: { title: 'heading', subtitle: 'detail' },
-          },
-        }),
-      ],
-    }),
   ],
   preview: {
     select: {
       title: 'title',
-      index: 'index',
       category: 'category',
       featuredOnHome: 'featuredOnHome',
       media: 'coverImage',
     },
-    prepare({ title, index, category, featuredOnHome, media }) {
-      const prefix = index ? `${index} · ` : '';
-      const homeBadge = featuredOnHome ? ' · ★ Home Selected' : '';
+    prepare({ title, category, featuredOnHome, media }) {
+      const homeBadge = featuredOnHome ? ' · ★ Home' : '';
       return {
-        title: title || 'Untitled Work',
-        subtitle: `${prefix}${category || 'Uncategorized'}${homeBadge}`,
+        title: title || 'Untitled Project',
+        subtitle: `${category || 'Uncategorized'}${homeBadge}`,
         media,
       };
     },

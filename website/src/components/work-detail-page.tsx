@@ -7,16 +7,13 @@ import type { WorkGalleryShot, WorkItem } from '@/data/works';
 
 interface WorkDetailPageProps {
   work: WorkItem;
-  nextWork: WorkItem;
+  nextWork: WorkItem | null;
 }
 
 export default function WorkDetailPage({ work, nextWork }: WorkDetailPageProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const shots: WorkGalleryShot[] =
-    work.gallery && work.gallery.length > 0
-      ? work.gallery
-      : [{ src: work.image, alt: work.alt, layout: 'full' }];
+  const shots: WorkGalleryShot[] = work.gallery ?? [];
 
   const hasLiveSite = Boolean(work.liveUrl);
 
@@ -144,150 +141,156 @@ export default function WorkDetailPage({ work, nextWork }: WorkDetailPageProps) 
       </header>
 
       {/* 2. Walkthrough Video */}
-      <section
-        aria-label={`${work.title} walkthrough video`}
-        className="w-full px-[var(--site-margin)] pb-[clamp(2rem,3.5vw,3rem)]"
-      >
-        <div className="mx-auto w-full max-w-[1260px] overflow-hidden rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-3 sm:p-4">
-          <div className="mb-3 flex items-center justify-between px-1.5">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-ink)]/15" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-ink)]/15" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-accent)]" />
-            </div>
-            <span className="text-[11px] font-medium tracking-[0.06em] text-[var(--site-grey)] uppercase">
-              Walkthrough
-            </span>
-          </div>
-
-          <div className="relative aspect-[16/9] max-h-[72vh] w-full overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)]">
-            {work.videoUrl ? (
-              <video
-                src={work.videoUrl}
-                poster={work.image || undefined}
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                className="h-full w-full object-cover"
-              />
-            ) : work.image ? (
-              <img
-                src={work.image}
-                alt={work.alt}
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Single-Column Stacked Landscape Screenshots */}
-      <section
-        aria-label={`${work.title} landscape screens`}
-        className="w-full px-[var(--site-margin)] pb-[clamp(4.5rem,8vw,7rem)]"
-      >
-        <div className="mx-auto w-full max-w-[1260px]">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="type-eyebrow text-[var(--site-accent)]">
-              Screens
-            </span>
-            <span className="text-[12px] text-[var(--site-grey)]">
-              Click any screen to expand
-            </span>
-          </div>
-
-          <div className="flex w-full flex-col gap-6">
-            {shots.map((shot, idx) => (
-              <figure
-                key={`${shot.src}-${idx}`}
-                className="group relative w-full overflow-hidden rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-3 sm:p-4"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  aria-label={`Inspect ${shot.alt || `${work.title} screen ${idx + 1}`}`}
-                  className="block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
-                >
-                  <div className="aspect-[16/9] max-h-[72vh] w-full overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)]">
-                    <img
-                      src={shot.src}
-                      alt={shot.alt || `${work.title} screen ${idx + 1}`}
-                      loading={idx < 2 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                    />
-                  </div>
-
-                  <div className="pointer-events-none absolute right-6 bottom-6 flex items-center gap-1.5 rounded-full bg-[var(--site-ink)]/85 px-3 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
-                    <span className="tabular-nums">
-                      {String(idx + 1).padStart(2, '0')} /{' '}
-                      {String(shots.length).padStart(2, '0')}
-                    </span>
-                    <span aria-hidden="true">&#8599;</span>
-                  </div>
-                </button>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Next Project Switcher */}
-      <section
-        aria-labelledby="next-project-label"
-        className="w-full border-t border-[var(--site-line)] px-[var(--site-margin)] py-[clamp(3.5rem,6vw,5rem)]"
-      >
-        <div className="mx-auto w-full max-w-[1260px]">
-          <p
-            id="next-project-label"
-            className="type-eyebrow mb-4 text-[var(--site-accent)]"
-          >
-            Next Project
-          </p>
-
-          <Link
-            href={`/works/${nextWork.slug}`}
-            className="group grid w-full grid-cols-1 items-center gap-6 rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--site-accent)]/45 sm:p-6 md:grid-cols-12"
-          >
-            <div className="md:col-span-7">
-              <p className="type-eyebrow text-[var(--site-accent)] tabular-nums">
-                {nextWork.index} &middot; {nextWork.category}
-              </p>
-              <h2 className="type-h2 mt-1.5 text-[var(--site-ink)] transition-colors duration-200 group-hover:text-[var(--site-accent)]">
-                {nextWork.title}
-              </h2>
-              <p className="type-body mt-2.5 max-w-[48ch] text-[var(--site-grey)]">
-                {nextWork.summary}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-[var(--site-ink)] group-hover:text-[var(--site-accent)]">
-                <span>View project</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                >
-                  &rarr;
-                </span>
+      {work.videoUrl || work.image ? (
+        <section
+          aria-label={`${work.title} walkthrough video`}
+          className="w-full px-[var(--site-margin)] pb-[clamp(2rem,3.5vw,3rem)]"
+        >
+          <div className="mx-auto w-full max-w-[1260px] overflow-hidden rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-3 sm:p-4">
+            <div className="mb-3 flex items-center justify-between px-1.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-ink)]/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-ink)]/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--site-accent)]" />
+              </div>
+              <span className="text-[11px] font-medium tracking-[0.06em] text-[var(--site-grey)] uppercase">
+                Walkthrough
               </span>
             </div>
 
-            <div className="aspect-[16/10] max-h-[230px] overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)] md:col-span-5">
-              {nextWork.image ? (
-                <img
-                  src={nextWork.image}
-                  alt={nextWork.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            <div className="relative aspect-[16/9] max-h-[72vh] w-full overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)]">
+              {work.videoUrl ? (
+                <video
+                  src={work.videoUrl}
+                  poster={work.image || undefined}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="h-full w-full object-cover"
                 />
-              ) : null}
+              ) : (
+                <img
+                  src={work.image}
+                  alt={work.alt}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              )}
             </div>
-          </Link>
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 3. Single-Column Stacked Landscape Screenshots */}
+      {shots.length > 0 ? (
+        <section
+          aria-label={`${work.title} landscape screens`}
+          className="w-full px-[var(--site-margin)] pb-[clamp(4.5rem,8vw,7rem)]"
+        >
+          <div className="mx-auto w-full max-w-[1260px]">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="type-eyebrow text-[var(--site-accent)]">
+                Screens
+              </span>
+              <span className="text-[12px] text-[var(--site-grey)]">
+                Click any screen to expand
+              </span>
+            </div>
+
+            <div className="flex w-full flex-col gap-6">
+              {shots.map((shot, idx) => (
+                <figure
+                  key={`${shot.src}-${idx}`}
+                  className="group relative w-full overflow-hidden rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-3 sm:p-4"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    aria-label={`Inspect ${shot.alt || `${work.title} screen ${idx + 1}`}`}
+                    className="block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
+                  >
+                    <div className="aspect-[16/9] max-h-[72vh] w-full overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)]">
+                      <img
+                        src={shot.src}
+                        alt={shot.alt || `${work.title} screen ${idx + 1}`}
+                        loading={idx < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                      />
+                    </div>
+
+                    <div className="pointer-events-none absolute right-6 bottom-6 flex items-center gap-1.5 rounded-full bg-[var(--site-ink)]/85 px-3 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                      <span className="tabular-nums">
+                        {String(idx + 1).padStart(2, '0')} /{' '}
+                        {String(shots.length).padStart(2, '0')}
+                      </span>
+                      <span aria-hidden="true">&#8599;</span>
+                    </div>
+                  </button>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 4. Next Project Switcher */}
+      {nextWork ? (
+        <section
+          aria-labelledby="next-project-label"
+          className="w-full border-t border-[var(--site-line)] px-[var(--site-margin)] py-[clamp(3.5rem,6vw,5rem)]"
+        >
+          <div className="mx-auto w-full max-w-[1260px]">
+            <p
+              id="next-project-label"
+              className="type-eyebrow mb-4 text-[var(--site-accent)]"
+            >
+              Next Project
+            </p>
+
+            <Link
+              href={`/works/${nextWork.slug}`}
+              className="group grid w-full grid-cols-1 items-center gap-6 rounded-[22px] border border-[var(--site-line)] bg-[var(--site-tile)] p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--site-accent)]/45 sm:p-6 md:grid-cols-12"
+            >
+              <div className="md:col-span-7">
+                <p className="type-eyebrow text-[var(--site-accent)] tabular-nums">
+                  {nextWork.index} &middot; {nextWork.category}
+                </p>
+                <h2 className="type-h2 mt-1.5 text-[var(--site-ink)] transition-colors duration-200 group-hover:text-[var(--site-accent)]">
+                  {nextWork.title}
+                </h2>
+                <p className="type-body mt-2.5 max-w-[48ch] text-[var(--site-grey)]">
+                  {nextWork.summary}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-[var(--site-ink)] group-hover:text-[var(--site-accent)]">
+                  <span>View project</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    &rarr;
+                  </span>
+                </span>
+              </div>
+
+              <div className="aspect-[16/10] max-h-[230px] overflow-hidden rounded-[14px] border border-[var(--site-line)] bg-[var(--site-tile-2)] md:col-span-5">
+                {nextWork.image ? (
+                  <img
+                    src={nextWork.image}
+                    alt={nextWork.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : null}
+              </div>
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {/* 5. Two-Color Closing CTA */}
       <section

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import TextReveal from './annnimate/text-reveal/text-reveal';
-import { WORKS, type WorkItem } from '@/data/works';
+import type { WorkItem } from '@/data/works';
 
 type CategoryFilter = string;
 
@@ -34,7 +34,7 @@ const DELIVERY_PILLARS = [
   },
 ] as const;
 
-export default function WorksPage({ works = WORKS }: { works?: WorkItem[] }) {
+export default function WorksPage({ works = [] }: { works?: WorkItem[] }) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
 
   const categoryOptions = useMemo<CategoryFilter[]>(() => {

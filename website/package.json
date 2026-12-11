@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "seed:sanity": "node scripts/seed-sanity.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -20,7 +19,8 @@
     "next-sanity": "^13.5.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sanity": "^6.28.0"
+    "sanity": "^6.28.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

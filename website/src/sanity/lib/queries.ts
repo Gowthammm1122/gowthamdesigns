@@ -3,10 +3,8 @@ import { defineQuery } from 'next-sanity';
 const WORK_PROJECTION = `{
   _id,
   "slug": slug.current,
-  index,
   order,
   featuredOnHome,
-  homeOrder,
   title,
   client,
   year,
@@ -15,47 +13,35 @@ const WORK_PROJECTION = `{
   timeline,
   summary,
   galleryText,
-  linkLabel,
   liveUrl,
   homeImage {
     ...,
     asset->{
       _id,
-      url,
-      metadata {
-        lqip,
-        dimensions
-      }
+      url
     }
   },
-  homeImageUrl,
   coverImage {
     ...,
     asset->{
       _id,
-      url,
-      metadata {
-        lqip,
-        dimensions
-      }
+      url
     }
   },
-  coverImageUrl,
-  alt,
   "videoUrl": coalesce(walkthroughVideo.asset->url, videoUrl),
   gallery[] {
-    layout,
+    ...,
+    _type,
     alt,
-    imageUrl,
+    asset->{
+      _id,
+      url
+    },
     image {
       ...,
       asset->{
         _id,
-        url,
-        metadata {
-          lqip,
-          dimensions
-        }
+        url
       }
     }
   },
@@ -63,12 +49,6 @@ const WORK_PROJECTION = `{
   metrics[] {
     value,
     label
-  },
-  challenge,
-  approach,
-  highlights[] {
-    heading,
-    detail
   }
 }`;
 
@@ -77,7 +57,7 @@ export const WORKS_QUERY = defineQuery(
 );
 
 export const FEATURED_WORKS_QUERY = defineQuery(
-  `*[_type == "work" && defined(slug.current) && featuredOnHome == true] | order(coalesce(homeOrder, order, 999) asc, year desc, _createdAt desc) ${WORK_PROJECTION}`,
+  `*[_type == "work" && defined(slug.current) && featuredOnHome == true] | order(coalesce(order, 999) asc, year desc, _createdAt desc) ${WORK_PROJECTION}`,
 );
 
 export const WORK_SLUGS_QUERY = defineQuery(

@@ -7,7 +7,7 @@ import TextReveal from './annnimate/text-reveal/text-reveal';
 import StackingCards from './annnimate/stacking-cards/stacking-cards';
 import TestimonialsSection from './TestimonialsSection';
 import CtaSection from './CtaSection';
-import { GALLERY_PHOTOS, type GalleryPhoto } from '@/data/works';
+import type { GalleryPhoto } from '@/data/works';
 
 // Placeholder showcase slides — replace URLs and alt text with your own project screenshots.
 const HERO_SLIDES = [
@@ -131,11 +131,11 @@ const CRAFT_CARDS = [
 ];
 
 export default function HomePage({
-  featuredPhotos,
+  featuredPhotos = [],
 }: {
   featuredPhotos?: GalleryPhoto[];
 }) {
-  const galleryPhotos = featuredPhotos ?? GALLERY_PHOTOS;
+  const galleryPhotos = featuredPhotos;
 
   return (
     <>
