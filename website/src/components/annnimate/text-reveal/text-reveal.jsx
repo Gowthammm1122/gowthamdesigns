@@ -162,8 +162,9 @@ export default function TextReveal({
   );
 
   if (variant === 'inline') {
+    const InlineWrap = Tag === 'span' ? 'span' : 'div';
     return (
-      <div ref={containerRef} className={className ? className : undefined}>
+      <InlineWrap ref={containerRef} className={className ? className : undefined}>
         <Tag
           ref={textRef}
           data-anm-scroll-text-reveal
@@ -173,7 +174,7 @@ export default function TextReveal({
         >
           {children}
         </Tag>
-      </div>
+      </InlineWrap>
     );
   }
 

@@ -70,7 +70,7 @@ export default function WorksPage({ works = [] }: { works?: WorkItem[] }) {
             duration={0.65}
             className="type-eyebrow mb-4 text-[var(--site-accent)]"
           >
-            Selected Works &mdash; 2024&ndash;2026
+            Selected Works 2024&ndash;2026
           </TextReveal>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -116,14 +116,14 @@ export default function WorksPage({ works = [] }: { works?: WorkItem[] }) {
                 className="type-body text-[var(--site-grey)]"
               >
                 Client engagements across education, enterprise B2B,
-                clean-tech hardware, SaaS, and architecture&mdash;each designed
+                clean-tech hardware, SaaS, agency and architecture, each designed
                 and built from concept to production.
               </TextReveal>
             </div>
           </div>
 
           {/* Filter Bar + Live Result Status */}
-          <div className="mt-[clamp(2.5rem,5vw,4rem)] flex flex-wrap items-center justify-between gap-4 border-y border-[var(--site-line)] py-4">
+          <div className="mt-[clamp(2.5rem,5vw,4rem)] flex flex-wrap items-center justify-between gap-4 border-b border-[var(--site-line)] py-4">
             <div
               role="group"
               aria-label="Filter projects by sector"

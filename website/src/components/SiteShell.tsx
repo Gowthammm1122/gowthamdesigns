@@ -1,9 +1,9 @@
 'use client';
 
-import { Suspense, useRef, type ReactNode } from 'react';
-import FloatingNavbar from './annnimate/floating-navbar/floating-navbar';
+import { useRef, type ReactNode } from 'react';
+import FloatingNavbar from './FloatingNavbar';
 import Footer from './Footer';
-import { SITE_NAV_LINKS } from '@/data/works';
+import { SITE_NAV_LINKS, SITE_SOCIAL_LINKS } from '@/data/works';
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   const footerRef = useRef<HTMLElement>(null);
@@ -14,23 +14,20 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
 
-      <Suspense fallback={null}>
-        <FloatingNavbar
-          threshold={80}
-          duration={0.42}
-          ease="annnimate"
-          mode="toggle"
-          offset={12}
-          mark="G"
-          wordmark="Gowtham"
-          logoHref="/"
-          links={SITE_NAV_LINKS}
-          ctaLabel="Contact"
-          ctaHref="/contact"
-          heroTheme="light"
-          hideStartRef={footerRef}
-        />
-      </Suspense>
+      <FloatingNavbar
+        threshold={80}
+        duration={0.55}
+        ease="power3.out"
+        mark="G"
+        wordmark="Gowtham"
+        logoHref="/"
+        links={SITE_NAV_LINKS}
+        socialLinks={SITE_SOCIAL_LINKS}
+        ctaLabel="Contact"
+        ctaHref="/contact"
+        heroTheme="light"
+        hideStartRef={footerRef}
+      />
 
       <main id="main-content" className="site_main flex-1">
         {children}

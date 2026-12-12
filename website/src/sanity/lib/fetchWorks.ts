@@ -99,7 +99,7 @@ function normalizeWork(raw: RawSanityWork, idx: number): WorkItem {
     homeAlt,
     image: coverSrc,
     alt: coverAlt,
-    linkLabel: 'View case study',
+    linkLabel: 'View work',
     videoUrl: raw.videoUrl?.trim() || '',
     liveUrl: raw.liveUrl?.trim() || '',
     gallery: galleryShots,
@@ -123,7 +123,7 @@ function toGalleryPhoto(work: WorkItem): GalleryPhoto {
 
 export async function getAllWorks(): Promise<WorkItem[]> {
   'use cache';
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  cacheLife('minutes');
   cacheTag('works');
 
   if (!isSanityConfigured || !client) {
@@ -141,7 +141,7 @@ export async function getAllWorks(): Promise<WorkItem[]> {
 
 export async function getFeaturedGalleryPhotos(): Promise<GalleryPhoto[]> {
   'use cache';
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  cacheLife('minutes');
   cacheTag('works');
 
   if (!isSanityConfigured || !client) {
@@ -162,7 +162,7 @@ export async function getFeaturedGalleryPhotos(): Promise<GalleryPhoto[]> {
 
 export async function getAllWorkSlugs(): Promise<string[]> {
   'use cache';
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  cacheLife('minutes');
   cacheTag('works');
 
   if (!isSanityConfigured || !client) {
@@ -183,7 +183,7 @@ export async function getWorkWithNextBySlug(
   slug: string,
 ): Promise<{ work: WorkItem; nextWork: WorkItem | null } | null> {
   'use cache';
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  cacheLife('minutes');
   cacheTag('works');
 
   if (!isSanityConfigured || !client) {

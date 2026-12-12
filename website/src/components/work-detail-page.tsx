@@ -99,7 +99,7 @@ export default function WorkDetailPage({ work, nextWork }: WorkDetailPageProps) 
           </div>
 
           {/* Hairline Metadata Strip */}
-          <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-[var(--site-line)] py-3.5 md:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-b border-[var(--site-line)] py-3.5 md:grid-cols-4">
             <div>
               <dt className="type-eyebrow text-[var(--site-accent)]">Client</dt>
               <dd className="mt-0.5 text-[14px] font-medium text-[var(--site-ink)]">

@@ -7,15 +7,18 @@
   display: block;
   overflow-wrap: break-word;
   word-wrap: break-word;
-  contain: layout style paint;
+  contain: layout style;
 }
 
 /* Split text word/char containers */
 [data-anm-scroll-text-reveal] .split-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+  padding-bottom: 0.28em;
+  margin-bottom: -0.28em;
 }
 
 [data-anm-scroll-text-reveal] .split-word,
@@ -108,7 +111,7 @@
 .text_reveal_text {
   grid-column: 1 / span 9;
   margin: 0;
-  padding-bottom: 0.16em;
+  padding-bottom: 0.28em;
   color: var(--tr-grey);
   text-align: left;
 }

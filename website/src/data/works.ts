@@ -44,6 +44,17 @@ export interface GalleryPhoto {
 export const SITE_NAV_LINKS = [
   { label: 'Works', href: '/works' },
   { label: 'About', href: '/about' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Approach', href: '/#manifesto' },
+];
+
+export const SITE_SOCIAL_LINKS = [
+  {
+    type: 'whatsapp' as const,
+    label: 'WhatsApp',
+    href: 'https://wa.me/919080638903',
+  },
+  {
+    type: 'linkedin' as const,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/uidevgowtham/',
+  },
 ];
